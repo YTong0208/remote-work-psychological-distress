@@ -1,7 +1,9 @@
-.Rproj.user
+cat > .gitignore << 'EOF'
+.Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
 .Renviron
 data/*
 !data/README.md
+EOF
