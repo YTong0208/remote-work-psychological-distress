@@ -4,4 +4,4 @@
 .Ruserdata
 .Renviron
 data/*
-!data/README.Rmd
+!data/README.md
