@@ -1,0 +1,50 @@
+---
+title: "README"
+output: html_document
+---
+
+# Remote-Work Potential and Psychological Distress among U.S. Workers
+
+Is occupational remote-work potential associated with psychological distress among employed U.S. adults, after adjusting for demographic, socioeconomic, health and lifestyle factors? Does the association differ by sex?
+
+## Data
+
+- **2024 National Health Interview Survey (NHIS)**, Sample Adult file (NCHS/CDC)
+- **Population:** adults who were employed during the week before the interview
+- **Exposure:** 22 major occupation groups classified as *Remote-Capable* or *Non-Remote*, based on the Dingel & Neiman (2020) telework-feasibility index
+- **Outcome:** Kessler-6 (K6) score (0–24), also used as a three-level variable and as Serious Psychological Distress (SPD, K6 ≥ 13)
+
+Data files are not included. See [`data/README.md`](data/README.md).
+
+## Methods
+
+1. Data preparation and variable construction
+2. Exploratory analysis with survey-weighted tables and tests
+3. Regression models:
+   - Survey-weighted logistic regression (M0–M5), including a Remote × Sex interaction
+   - Multinomial logit (M6)
+   - Poisson and negative binomial models (M7)
+   - Generalised linear mixed model with a random intercept for occupation (M8)
+
+## Key findings
+
+- Before adjustment, Remote-Capable workers had lower odds of SPD, but the difference was not statistically significant (OR 0.79, 95% CI 0.59–1.06, p = 0.11).
+- After adjustment, the association weakened further. We found no consistent evidence of an independent association.
+- SPD was mainly associated with sex, age, marital status, education, self-rated health and chronic work limitation.
+- Women made up 52% of workers in remote-capable occupations and 41% in non-remote ones. Remote-capable workers were also more likely to have never smoked (70% vs. 61%) and to rate their health as "Excellent" (26% vs. 21%).
+
+## Limitations
+
+- Cross-sectional data: the results do not show causal effects
+- The exposure measures whether a job *could* be done remotely, not whether the person actually works remotely
+- Occupations are grouped into only 22 broad categories
+
+## Tools
+
+R 4.5.1. Main packages: tidyverse, survey, srvyr, lme4, MASS, nnet, gtsummary and gt.
+
+## Authors
+
+Group project by Tong Ye, Zülal Kahraman, Undarmaa Batmunkh and Dan Vy Le.
+
+**My contribution (Tong Ye):** data preparation and cleaning, and part of the introductory exploratory analysis.
